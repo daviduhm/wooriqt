@@ -39,7 +39,8 @@ KST = timezone(timedelta(hours=9))
 
 FIXED_Q1 = "말씀을 통해 하나님이 오늘 나에게 주신 교훈 또는 감동은 무엇인가요?"
 
-PASSAGE_RE = re.compile(r"^[가-힣]+\s*\d+[장편]$")
+# "출애굽기 25-31장"처럼 하루에 여러 장을 묶어 읽는 날도 있다.
+PASSAGE_RE = re.compile(r"^[가-힣]+\s*\d+(?:\s*[-~–]\s*\d+)?[장편]$")
 VERSE_REF_RE = re.compile(r"^[가-힣]+\s*\d+[장편]\s*[\d\-]+절$")
 BULLET_RE = re.compile(r"^[➊➋➌➍➎➏➐➑➒➓]")
 LABEL_LINE_RE = re.compile(r"^\[[^\]\n]*\]$")
